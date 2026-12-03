@@ -1,8 +1,9 @@
+import type { ReactNode } from "react"
 
 type ButtonProps = {
-	text: string
+	children: ReactNode
 }
 
-export function Button({ text }: ButtonProps) {
-return <button>{text}</button>
+export function Button({ children }: ButtonProps) {
+return <button>{children}</button>
 }
