@@ -3,3 +3,4 @@
 `npm create vite@latest .` <br>
 Select React <br>
 Select TypeScript + React Compiler <br>
+Install Tailwind: `npm install tailwindcss @tailwindcss/vite` <br>
