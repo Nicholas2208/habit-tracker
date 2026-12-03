@@ -3,7 +3,8 @@ import { Button } from "./components/Button"
 export default function App() {
 	return (
 	<div className="max-w-2xl mx-auto p-4 flex-col gap-4">
-		<Header></Header>
+		<Header />
+		<HabitForm />
 	</div>
 	)
 }
@@ -23,4 +24,8 @@ function Header() {
 		</div>
 	</div>
 	</header>
+}
+
+function HabitForm() {
+	return null
 }
