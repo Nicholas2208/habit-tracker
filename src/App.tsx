@@ -1,3 +1,9 @@
 export default function App() {
-	return <h1 className="text-red-500">Nicholas</h1>
+	return <div>
+		<Header></Header>
+	</div>
+}
+
+function Header() {
+	return <h1>Header</h1>
 }
