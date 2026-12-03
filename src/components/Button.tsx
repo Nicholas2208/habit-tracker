@@ -3,6 +3,6 @@ type ButtonProps = {
 	text: string
 }
 
-export function Button(props: ButtonProps) {
-return <button>{props.text}</button>
+export function Button({ text }: ButtonProps) {
+return <button>{text}</button>
 }
