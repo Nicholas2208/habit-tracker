@@ -20,5 +20,9 @@ type HabitItemProps = {
 }
 
 function HabitItem({ habit }: HabitItemProps) {
-	return <h1>{habit.name}</h1>
+	return <div className="rounded-xl bg-zinc-800 p-4 flex flex-col gap-3">
+		<div className="flex items-center justify-between">
+			<span className="font-medium">{habit.name}</span>
+		</div>
+	</div>
 }
