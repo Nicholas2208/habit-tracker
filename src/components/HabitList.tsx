@@ -1,5 +1,5 @@
 import { Button } from "./Button"
-import { startOfWeek, endOfWeek, eachDayOfInterval, format } from "date-fns"
+import { startOfWeek, endOfWeek, eachDayOfInterval, format, isFuture } from "date-fns"
 
 export function HabitList() {
 	const habits = [
@@ -33,7 +33,7 @@ function HabitItem({ habit }: HabitItemProps) {
 		</div>
 		<div className="flex gap-1.5">
 			{visibleDates.map(date => (
-				<Button key={date.toISOString()} disabled>
+				<Button key={date.toISOString()} disabled={isFuture(date)}>
 					<span className="font-medium">{format(date, "EEE")}</span>
 					<span>{format(date, "d")}</span>
 				</Button>
