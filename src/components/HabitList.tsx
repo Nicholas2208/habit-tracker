@@ -1,3 +1,4 @@
+import { Button } from "./Button"
 
 export function HabitList() {
 	const habits = [
@@ -26,6 +27,7 @@ function HabitItem({ habit }: HabitItemProps) {
 				<span className="font-medium">{habit.name}</span>
 				<span className="text-sm text-amber-400">🔥 3</span>
 			</div>
+			<Button>Delete</Button>
 		</div>
 	</div>
 }
