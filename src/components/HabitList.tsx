@@ -1,4 +1,5 @@
 import { Button } from "./Button"
+import { startOfWeek, endOfWeek, eachDayOfInterval, format } from "date-fns"
 
 export function HabitList() {
 	const habits = [
@@ -21,7 +22,7 @@ type HabitItemProps = {
 }
 
 function HabitItem({ habit }: HabitItemProps) {
-	const visibleDates = [new Date(), new Date(), new Date()]
+	const visibleDates = eachDayOfInterval({start: startOfWeek(new Date(), {weekStartsOn: 1}), end: endOfWeek(new Date(), {weekStartsOn: 1})})
 	
 	return <div className="rounded-xl bg-zinc-800 p-4 flex flex-col gap-3">
 		<div className="flex items-center justify-between">
@@ -34,7 +35,8 @@ function HabitItem({ habit }: HabitItemProps) {
 		<div className="flex gap-1.5">
 			{visibleDates.map(date => (
 				<Button key={date.toISOString()}>
-					<span className="font-medium">Mon 2</span>
+					<span className="font-medium">{format(date, "EEE")}</span>
+					<span>{format(date, "d")}</span>
 				</Button>
 			))}
 		</div>

@@ -4,3 +4,5 @@
 Select React <br>
 Select TypeScript + React Compiler <br>
 Install Tailwind: `npm install tailwindcss @tailwindcss/vite` <br>
+
+Install `npm i date-fns` <br>
