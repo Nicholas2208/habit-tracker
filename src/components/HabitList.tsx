@@ -1,7 +1,7 @@
 import { Button } from "./Button"
 import { startOfWeek, endOfWeek, eachDayOfInterval, format, isFuture } from "date-fns"
 
-type Habit = {id: string; name: string}
+export type Habit = {id: string; name: string}
 
 type HabitListProps = {
 	habits: Habit[]
