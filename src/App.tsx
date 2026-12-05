@@ -7,6 +7,7 @@ export default function App() {
 	const [habits, setHabits] = useState<Habit[]>([])
 	
 	function addHabit(name: string) {
+		habits.push({id: crypto.randomUUID(), name}) // mutating state does nothing
 		console.log(name)
 	}
 	
