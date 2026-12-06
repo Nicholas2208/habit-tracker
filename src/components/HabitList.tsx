@@ -1,15 +1,10 @@
 import { Button } from "./Button"
 import { startOfWeek, endOfWeek, eachDayOfInterval, format, isFuture, isSameDay, subDays } from "date-fns"
+import { useHabits } from "../context/HabitProvider"
 
-export type Habit = {id: string; name: string; completions: Date[]}
-
-type HabitListProps = {
-	habits: Habit[],
-	deleteHabit: (id: string) => void
-	toggleHabit: (id: string, date: Date) => void
-}
-
-export function HabitList({ habits, deleteHabit, toggleHabit }: HabitListProps) {
+export function HabitList() {
+	const { habits, deleteHabit, toggleHabit } = useHabits()
+	
 	if (habits.length === 0) {
 		return <p className="text-center text-zinc-500 py-12">No habits. Add one above to get started!</p>
 	}
@@ -21,12 +16,12 @@ export function HabitList({ habits, deleteHabit, toggleHabit }: HabitListProps) 
 }
 
 type HabitItemProps = {
-	habit: Habit,
-	deleteHabit: (id: string) => void
-	toggleHabit: (id: string, date: Date) => void
+	habit: Habit
 }
 
-function HabitItem({ habit, deleteHabit, toggleHabit }: HabitItemProps) {
+function HabitItem({ habit }: HabitItemProps) {
+	const {deleteHabit, toggleHabit} = useHabits()
+	
 	const visibleDates = eachDayOfInterval({start: startOfWeek(new Date(), {weekStartsOn: 1}), end: endOfWeek(new Date(), {weekStartsOn: 1})})
 	const streak = getStreak(habit.completions)
 	
