@@ -1,6 +1,6 @@
 import { Button } from "./Button"
 import { startOfWeek, endOfWeek, eachDayOfInterval, format, isFuture, isSameDay, subDays } from "date-fns"
-import { useHabits } from "../context/HabitProvider"
+import { useHabits } from "../context/useHabits"
 
 export function HabitList() {
 	const { habits, deleteHabit, toggleHabit } = useHabits()
