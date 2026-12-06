@@ -1,13 +1,14 @@
 import { type ReactNode, useState } from "react"
 import { isSameDay } from "date-fns"
 import { HabitContext, type Habit } from "./useHabits"
+import { useLocalStorage } from "../hooks/useLocalStorage"
 
 type HabitProviderProps = {
 	children: ReactNode
 }
 
 export function HabitProvider({children}: HabitProviderProps) {
-	const [habits, setHabits] = useState<Habit[]>([])
+	const [habits, setHabits] = useLocalStorage<Habit[]>("Habits", [])
 	
 	function addHabit(name: string) {
 		setHabits(curr => [...curr, {id: crypto.randomUUID(), name, completions: []}])
